@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_idle.png" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_happy.png" id="3_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_hurt.png" id="4_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_wink.png" id="5_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_grin.png" id="6_x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7"]
+radius = 24.0
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_x")
+monitorable = false
+IdleTexture = ExtResource("2_x")
+HappyTexture = ExtResource("3_x")
+HurtTexture = ExtResource("4_x")
+ShieldTexture = ExtResource("5_x")
+DoubleTexture = ExtResource("6_x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_7")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("2_x")
+
+[node name="Steam" type="CPUParticles2D" parent="."]
+position = Vector2(0, -40)
+emitting = false
+amount = 8
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 50.0
+initial_velocity_max = 110.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(1, 1, 1, 0.8)
+
+[node name="ShieldRing" type="Line2D" parent="."]
+points = PackedVector2Array(44.00, 0.00, 43.46, 6.88, 41.85, 13.60, 39.20, 19.98, 35.60, 25.86, 31.11, 31.11, 25.86, 35.60, 19.98, 39.20, 13.60, 41.85, 6.88, 43.46, 0.00, 44.00, -6.88, 43.46, -13.60, 41.85, -19.98, 39.20, -25.86, 35.60, -31.11, 31.11, -35.60, 25.86, -39.20, 19.98, -41.85, 13.60, -43.46, 6.88, -44.00, 0.00, -43.46, -6.88, -41.85, -13.60, -39.20, -19.98, -35.60, -25.86, -31.11, -31.11, -25.86, -35.60, -19.98, -39.20, -13.60, -41.85, -6.88, -43.46, -0.00, -44.00, 6.88, -43.46, 13.60, -41.85, 19.98, -39.20, 25.86, -35.60, 31.11, -31.11, 35.60, -25.86, 39.20, -19.98, 41.85, -13.60, 43.46, -6.88)
+width = 4
+default_color = Color(1.0000, 0.8510, 0.4000, 1.0)
+closed = true
+visible = false
+
+[node name="DoubleRing" type="Line2D" parent="."]
+points = PackedVector2Array(50.00, 0.00, 49.38, 7.82, 47.55, 15.45, 44.55, 22.70, 40.45, 29.39, 35.36, 35.36, 29.39, 40.45, 22.70, 44.55, 15.45, 47.55, 7.82, 49.38, 0.00, 50.00, -7.82, 49.38, -15.45, 47.55, -22.70, 44.55, -29.39, 40.45, -35.36, 35.36, -40.45, 29.39, -44.55, 22.70, -47.55, 15.45, -49.38, 7.82, -50.00, 0.00, -49.38, -7.82, -47.55, -15.45, -44.55, -22.70, -40.45, -29.39, -35.36, -35.36, -29.39, -40.45, -22.70, -44.55, -15.45, -47.55, -7.82, -49.38, -0.00, -50.00, 7.82, -49.38, 15.45, -47.55, 22.70, -44.55, 29.39, -40.45, 35.36, -35.36, 40.45, -29.39, 44.55, -22.70, 47.55, -15.45, 49.38, -7.82)
+width = 3
+default_color = Color(1.0000, 0.6000, 0.8000, 1.0)
+closed = true
+visible = false

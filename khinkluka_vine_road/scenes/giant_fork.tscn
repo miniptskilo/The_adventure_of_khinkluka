@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Item.cs" id="1_x"]
+[ext_resource type="Texture2D" path="res://assets/giant_fork.png" id="2_x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(96, 166)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(24, 249)
+
+[node name="GiantFork" type="Area2D"]
+script = ExtResource("1_x")
+monitoring = false
+ItemKind = 5
+Points = 0
+
+[node name="HeadShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 124.5)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="HandleShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -83)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_x")

@@ -1,0 +1,970 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/Hud.cs" id="1_x"]
+[ext_resource type="PackedScene" path="res://scenes/life_icon.tscn" id="2_x"]
+[ext_resource type="Texture2D" path="res://assets/belly_idle.png" id="6_x"]
+[ext_resource type="Texture2D" path="res://assets/vine_leaf.png" id="7_x"]
+[ext_resource type="Texture2D" path="res://assets/grapes.png" id="8_x"]
+[ext_resource type="Texture2D" path="res://assets/qvevri.png" id="9_x"]
+[ext_resource type="Texture2D" path="res://assets/supra.png" id="10_x"]
+[ext_resource type="Texture2D" path="res://assets/fork.png" id="11_x"]
+[ext_resource type="FontFile" path="res://assets/fonts/AbrilFatface-Regular.ttf" id="12_x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.1, 0, 0.1, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(1.0000, 0.4784, 0.6588, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(0.22, 0.04, 0.18, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1.0000, 0.4784, 0.6588, 1.0)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n"]
+bg_color = Color(0.6118, 0.2039, 0.4706, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0000, 0.8196, 0.9098, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_right = 16.0
+shadow_color = Color(0.1, 0, 0.1, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h"]
+bg_color = Color(0.7686, 0.2902, 0.5961, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_right = 16.0
+shadow_color = Color(0.1, 0, 0.1, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p"]
+bg_color = Color(0.4784, 0.1490, 0.3765, 1.0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0000, 0.8196, 0.9098, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_right = 16.0
+shadow_color = Color(0.1, 0, 0.1, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sel"]
+bg_color = Color(0.8784, 0.3373, 0.5608, 1.0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1.0000, 0.8196, 0.4000, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_right = 16.0
+shadow_color = Color(0.1, 0, 0.1, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="Theme" id="Theme_btn"]
+Button/colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+Button/colors/font_hover_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+Button/colors/font_pressed_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+Button/font_sizes/font_size = 26
+Button/styles/normal = SubResource("StyleBoxFlat_n")
+Button/styles/hover = SubResource("StyleBoxFlat_h")
+Button/styles/pressed = SubResource("StyleBoxFlat_p")
+
+[node name="Hud" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_x")
+LifeIconScene = ExtResource("2_x")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+theme = SubResource("Theme_btn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Gameplay" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LivesBox" type="HBoxContainer" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ScoreLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 14.0
+offset_right = 1250.0
+offset_bottom = 59.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 2
+
+[node name="TimeBar" type="ProgressBar" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 24.0
+offset_right = 840.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 42.0
+offset_right = 1280.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+
+[node name="TargetLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 72.0
+offset_right = 1280.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+
+[node name="BonusLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 56.0
+offset_right = 1250.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.4784, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 2
+
+[node name="ShieldLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 86.0
+offset_right = 1250.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8196, 0.4000, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 2
+
+[node name="HintLabel" type="Label" parent="Root/Gameplay"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 510.0
+offset_right = 1280.0
+offset_bottom = 552.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="Root/Gameplay"]
+theme_override_fonts/font = ExtResource("12_x")
+layout_mode = 0
+offset_left = 0.0
+offset_top = 290.0
+offset_right = 1280.0
+offset_bottom = 386.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 64
+text = ""
+horizontal_alignment = 1
+
+[node name="MenuPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root/MenuPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.03, 0.12, 0.35)
+
+[node name="Title" type="Label" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 20
+offset_right = 1280
+offset_bottom = 100
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 62
+text = "The Adventure of Khinkluka"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 100
+offset_right = 1280
+offset_bottom = 152
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.7020, 0.8118, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 40
+text = "Vine Road"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mascot" parent="Root/MenuPanel" instance=ExtResource("2_x")]
+layout_mode = 0
+offset_left = 588.0
+offset_top = 162.0
+offset_right = 640.0
+offset_bottom = 218.0
+scale = Vector2(2, 2)
+
+[node name="Prompt" type="Label" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 284
+offset_right = 1280
+offset_bottom = 328
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "Press SPACE to start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeysPanel" type="Panel" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 40
+offset_top = 346
+offset_right = 300
+offset_bottom = 676
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+
+[node name="Heading" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 12
+offset_right = 260
+offset_bottom = 54
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.4784, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 28
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 24
+offset_top = 56
+offset_right = 236
+offset_bottom = 58
+mouse_filter = 2
+color = Color(1.0000, 0.4784, 0.6588, 0.7)
+
+[node name="Row1" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 70
+offset_right = 250
+offset_bottom = 106
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "SPACE  Start"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Row2" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 120
+offset_right = 250
+offset_bottom = 156
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "P  Pause"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="MusicRow" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 170
+offset_right = 250
+offset_bottom = 206
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "M  Music: ON"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="SoundRow" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 220
+offset_right = 250
+offset_bottom = 256
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "S  Sounds: ON"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Row5" type="Label" parent="Root/MenuPanel/KeysPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 270
+offset_right = 250
+offset_bottom = 306
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "F11  Fullscreen"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="HowToPanel" type="Panel" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 320
+offset_top = 346
+offset_right = 960
+offset_bottom = 676
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+
+[node name="Heading" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 12
+offset_right = 640
+offset_bottom = 54
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.4784, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 40
+offset_top = 56
+offset_right = 600
+offset_bottom = 58
+mouse_filter = 2
+color = Color(1.0000, 0.4784, 0.6588, 0.7)
+
+[node name="Icon1" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 88)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("6_x")
+
+[node name="Rule1" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 70
+offset_right = 620
+offset_bottom = 106
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Move with Arrow keys or A / D"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon2" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 130)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_x")
+
+[node name="Rule2" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 112
+offset_right = 620
+offset_bottom = 148
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Vine leaf  +1"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon3" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 172)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("8_x")
+
+[node name="Rule3" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 154
+offset_right = 620
+offset_bottom = 190
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Grapes  +3"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon4" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 214)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("9_x")
+
+[node name="Rule4" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 196
+offset_right = 620
+offset_bottom = 232
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Qvevri  +10 and a 5 s shield"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon5" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 256)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("10_x")
+
+[node name="Rule5" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 238
+offset_right = 620
+offset_bottom = 274
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Supra  x2 points for 8 s"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon6" type="Sprite2D" parent="Root/MenuPanel/HowToPanel"]
+position = Vector2(60, 298)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("11_x")
+
+[node name="Rule6" type="Label" parent="Root/MenuPanel/HowToPanel"]
+layout_mode = 0
+offset_left = 110
+offset_top = 280
+offset_right = 620
+offset_bottom = 316
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Dodge the falling forks!"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="DifficultyPanel" type="Panel" parent="Root/MenuPanel"]
+layout_mode = 0
+offset_left = 980
+offset_top = 346
+offset_right = 1240
+offset_bottom = 676
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+
+[node name="Heading" type="Label" parent="Root/MenuPanel/DifficultyPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 12
+offset_right = 260
+offset_bottom = 54
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.4784, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 28
+text = "DIFFICULTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Root/MenuPanel/DifficultyPanel"]
+layout_mode = 0
+offset_left = 24
+offset_top = 56
+offset_right = 236
+offset_bottom = 58
+mouse_filter = 2
+color = Color(1.0000, 0.4784, 0.6588, 0.7)
+
+[node name="List" type="VBoxContainer" parent="Root/MenuPanel/DifficultyPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 70.0
+offset_right = 236.0
+offset_bottom = 244.0
+theme_override_constants/separation = 10
+
+[node name="Easy" type="Button" parent="Root/MenuPanel/DifficultyPanel/List"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Easy  (1)"
+
+[node name="Medium" type="Button" parent="Root/MenuPanel/DifficultyPanel/List"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+theme_override_styles/normal = SubResource("StyleBoxFlat_sel")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sel")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sel")
+text = "Medium  (2)"
+
+[node name="Hard" type="Button" parent="Root/MenuPanel/DifficultyPanel/List"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Hard  (3)"
+
+[node name="Goals" type="Label" parent="Root/MenuPanel/DifficultyPanel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 254
+offset_right = 252
+offset_bottom = 322
+mouse_filter = 2
+clip_text = true
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 17
+text = "Goals: 60 / 100 / 170\nDevi: 120 points\nLives: 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InterludePanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Root/InterludePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.03, 0.12, 0.7)
+
+[node name="Title" type="Label" parent="Root/InterludePanel"]
+theme_override_fonts/font = ExtResource("12_x")
+layout_mode = 0
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 310.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 60
+text = ""
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Root/InterludePanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 310.0
+offset_right = 1280.0
+offset_bottom = 358.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.7020, 0.8118, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 32
+text = ""
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Root/InterludePanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 370.0
+offset_right = 1280.0
+offset_bottom = 415.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.8863, 0.4784, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Root/InterludePanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 470.0
+offset_right = 1280.0
+offset_bottom = 512.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "Press SPACE to continue"
+horizontal_alignment = 1
+
+[node name="EndPanel" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Root/EndPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.03, 0.12, 0.75)
+
+[node name="Title" type="Label" parent="Root/EndPanel"]
+theme_override_fonts/font = ExtResource("12_x")
+layout_mode = 0
+offset_left = 0.0
+offset_top = 190.0
+offset_right = 1280.0
+offset_bottom = 298.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 72
+text = ""
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Root/EndPanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 290.0
+offset_right = 1280.0
+offset_bottom = 335.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.7020, 0.8118, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="Root/EndPanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 360.0
+offset_right = 1280.0
+offset_bottom = 423.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Root/EndPanel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 480.0
+offset_right = 1280.0
+offset_bottom = 519.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 26
+text = "Press SPACE to return to the menu"
+horizontal_alignment = 1
+
+[node name="AudioHint" type="Label" parent="Root"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 684.0
+offset_right = 1266.0
+offset_bottom = 712.0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 18
+text = "P  Pause     M  Music: ON     S  Sounds: ON"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PausePanel" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.15, 0.03, 0.12, 0.72)
+
+[node name="Card" type="Panel" parent="Root/PausePanel"]
+layout_mode = 0
+offset_left = 420
+offset_top = 130
+offset_right = 860
+offset_bottom = 590
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+
+[node name="Title" type="Label" parent="Root/PausePanel/Card"]
+layout_mode = 0
+offset_left = 0
+offset_top = 20
+offset_right = 440
+offset_bottom = 110
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0000, 0.9412, 0.9647, 1.0)
+theme_override_colors/font_shadow_color = Color(0.15, 0, 0.12, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("12_x")
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Root/PausePanel/Card"]
+layout_mode = 0
+offset_left = 40
+offset_top = 112
+offset_right = 400
+offset_bottom = 114
+mouse_filter = 2
+color = Color(1.0000, 0.4784, 0.6588, 0.7)
+
+[node name="Buttons" type="VBoxContainer" parent="Root/PausePanel/Card"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 134.0
+offset_right = 390.0
+offset_bottom = 420.0
+theme_override_constants/separation = 14
+
+[node name="Resume" type="Button" parent="Root/PausePanel/Card/Buttons"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Resume  (P)"
+
+[node name="Music" type="Button" parent="Root/PausePanel/Card/Buttons"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Music: ON  (M)"
+
+[node name="Sound" type="Button" parent="Root/PausePanel/Card/Buttons"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Sounds: ON  (S)"
+
+[node name="Quit" type="Button" parent="Root/PausePanel/Card/Buttons"]
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(0, 54)
+text = "Quit to menu  (Q)"

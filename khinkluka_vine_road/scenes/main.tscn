@@ -1,0 +1,198 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.cs" id="1_x"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="2_x"]
+[ext_resource type="PackedScene" path="res://scenes/vine_leaf.tscn" id="3_x"]
+[ext_resource type="PackedScene" path="res://scenes/grapes.tscn" id="4_x"]
+[ext_resource type="PackedScene" path="res://scenes/qvevri.tscn" id="5_x"]
+[ext_resource type="PackedScene" path="res://scenes/supra.tscn" id="6_x"]
+[ext_resource type="PackedScene" path="res://scenes/fork.tscn" id="7_x"]
+[ext_resource type="PackedScene" path="res://scenes/giant_fork.tscn" id="8_x"]
+[ext_resource type="PackedScene" path="res://scenes/lane_warning.tscn" id="9_x"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="10_x"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11_x"]
+[ext_resource type="Script" path="res://scripts/KakhetiArt.cs" id="13_x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_12"]
+shader = ExtResource("2_x")
+shader_parameter/top_color = Color(0.3529, 0.2902, 0.6275, 1)
+shader_parameter/mid_color = Color(0.6765, 0.5843, 0.6588, 1)
+shader_parameter/mid_pos = 0.5
+shader_parameter/bottom_color = Color(1.0000, 0.8784, 0.6902, 1)
+shader_parameter/sun_color = Color(1.0000, 0.9451, 0.7686, 1)
+shader_parameter/sun_pos = Vector2(0.74, 0.5)
+shader_parameter/sun_size = 0.075
+shader_parameter/star_amount = 0.3
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_x")
+VineLeafScene = ExtResource("3_x")
+GrapesScene = ExtResource("4_x")
+QvevriScene = ExtResource("5_x")
+SupraScene = ExtResource("6_x")
+ForkScene = ExtResource("7_x")
+GiantForkScene = ExtResource("8_x")
+LaneWarningScene = ExtResource("9_x")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -110
+
+[node name="Sky" type="ColorRect" parent="SkyLayer"]
+material = SubResource("ShaderMaterial_12")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Mountains" type="Node2D" parent="."]
+
+[node name="Stars" type="CPUParticles2D" parent="Mountains"]
+position = Vector2(640, 170)
+visible = false
+amount = 70
+lifetime = 4.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(640, 170)
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.9, 0.95, 0.9)
+
+[node name="FarRidge" type="Polygon2D" parent="Mountains"]
+color = Color(0.4980, 0.6902, 0.5608, 1)
+polygon = PackedVector2Array(0.00, 430.00, 20.00, 390.31, 40.00, 355.28, 60.00, 328.55, 80.00, 312.02, 100.00, 305.48, 120.00, 306.73, 140.00, 312.23, 160.00, 317.93, 180.00, 320.38, 200.00, 317.50, 220.00, 309.17, 240.00, 297.23, 260.00, 285.09, 280.00, 276.88, 300.00, 276.45, 320.00, 286.43, 340.00, 307.57, 360.00, 338.46, 380.00, 375.79, 400.00, 415.09, 420.00, 451.63, 440.00, 452.08, 460.00, 429.44, 480.00, 399.11, 500.00, 363.77, 520.00, 327.53, 540.00, 295.07, 560.00, 270.63, 580.00, 257.08, 600.00, 255.28, 620.00, 263.95, 640.00, 280.00, 660.00, 299.30, 680.00, 317.64, 700.00, 331.72, 720.00, 339.93, 740.00, 342.65, 760.00, 342.16, 780.00, 342.00, 800.00, 346.08, 820.00, 357.67, 840.00, 378.52, 860.00, 393.65, 880.00, 386.39, 900.00, 383.14, 920.00, 380.12, 940.00, 373.72, 960.00, 361.43, 980.00, 342.59, 1000.00, 318.55, 1020.00, 292.44, 1040.00, 268.53, 1060.00, 251.19, 1080.00, 243.94, 1100.00, 248.61, 1120.00, 264.90, 1140.00, 290.46, 1160.00, 321.36, 1180.00, 353.06, 1200.00, 381.31, 1220.00, 403.19, 1240.00, 417.64, 1260.00, 425.67, 1280.00, 430.00, 1300.00, 390.31, 1320.00, 355.28, 1340.00, 328.55, 1360.00, 312.02, 1380.00, 305.48, 1400.00, 306.73, 1420.00, 312.23, 1440.00, 317.93, 1460.00, 320.38, 1480.00, 317.50, 1500.00, 309.17, 1520.00, 297.23, 1540.00, 285.09, 1560.00, 276.88, 1580.00, 276.45, 1600.00, 286.43, 1620.00, 307.57, 1640.00, 338.46, 1660.00, 375.79, 1680.00, 415.09, 1700.00, 451.63, 1720.00, 452.08, 1740.00, 429.44, 1760.00, 399.11, 1780.00, 363.77, 1800.00, 327.53, 1820.00, 295.07, 1840.00, 270.63, 1860.00, 257.08, 1880.00, 255.28, 1900.00, 263.95, 1920.00, 280.00, 1940.00, 299.30, 1960.00, 317.64, 1980.00, 331.72, 2000.00, 339.93, 2020.00, 342.65, 2040.00, 342.16, 2060.00, 342.00, 2080.00, 346.08, 2100.00, 357.67, 2120.00, 378.52, 2140.00, 393.65, 2160.00, 386.39, 2180.00, 383.14, 2200.00, 380.12, 2220.00, 373.72, 2240.00, 361.43, 2260.00, 342.59, 2280.00, 318.55, 2300.00, 292.44, 2320.00, 268.53, 2340.00, 251.19, 2360.00, 243.94, 2380.00, 248.61, 2400.00, 264.90, 2420.00, 290.46, 2440.00, 321.36, 2460.00, 353.06, 2480.00, 381.31, 2500.00, 403.19, 2520.00, 417.64, 2540.00, 425.67, 2560.00, 430.00, 2560.00, 720.00, 0.00, 720.00)
+
+[node name="NearRidge" type="Polygon2D" parent="Mountains"]
+color = Color(0.2902, 0.5412, 0.3451, 1)
+polygon = PackedVector2Array(0.00, 493.50, 20.00, 474.60, 40.00, 470.55, 60.00, 472.42, 80.00, 468.72, 100.00, 452.48, 120.00, 425.73, 140.00, 398.58, 160.00, 383.50, 180.00, 388.18, 200.00, 411.02, 220.00, 442.07, 240.00, 468.72, 260.00, 482.83, 280.00, 485.26, 300.00, 485.00, 320.00, 493.50, 340.00, 474.60, 360.00, 470.55, 380.00, 472.42, 400.00, 468.72, 420.00, 452.48, 440.00, 425.73, 460.00, 398.58, 480.00, 383.50, 500.00, 388.18, 520.00, 411.02, 540.00, 442.07, 560.00, 468.72, 580.00, 482.83, 600.00, 485.26, 620.00, 485.00, 640.00, 493.50, 660.00, 474.60, 680.00, 470.55, 700.00, 472.42, 720.00, 468.72, 740.00, 452.48, 760.00, 425.73, 780.00, 398.58, 800.00, 383.50, 820.00, 388.18, 840.00, 411.02, 860.00, 442.07, 880.00, 468.72, 900.00, 482.83, 920.00, 485.26, 940.00, 485.00, 960.00, 493.50, 980.00, 474.60, 1000.00, 470.55, 1020.00, 472.42, 1040.00, 468.72, 1060.00, 452.48, 1080.00, 425.73, 1100.00, 398.58, 1120.00, 383.50, 1140.00, 388.18, 1160.00, 411.02, 1180.00, 442.07, 1200.00, 468.72, 1220.00, 482.83, 1240.00, 485.26, 1260.00, 485.00, 1280.00, 493.50, 1300.00, 474.60, 1320.00, 470.55, 1340.00, 472.42, 1360.00, 468.72, 1380.00, 452.48, 1400.00, 425.73, 1420.00, 398.58, 1440.00, 383.50, 1460.00, 388.18, 1480.00, 411.02, 1500.00, 442.07, 1520.00, 468.72, 1540.00, 482.83, 1560.00, 485.26, 1580.00, 485.00, 1600.00, 493.50, 1620.00, 474.60, 1640.00, 470.55, 1660.00, 472.42, 1680.00, 468.72, 1700.00, 452.48, 1720.00, 425.73, 1740.00, 398.58, 1760.00, 383.50, 1780.00, 388.18, 1800.00, 411.02, 1820.00, 442.07, 1840.00, 468.72, 1860.00, 482.83, 1880.00, 485.26, 1900.00, 485.00, 1920.00, 493.50, 1940.00, 474.60, 1960.00, 470.55, 1980.00, 472.42, 2000.00, 468.72, 2020.00, 452.48, 2040.00, 425.73, 2060.00, 398.58, 2080.00, 383.50, 2100.00, 388.18, 2120.00, 411.02, 2140.00, 442.07, 2160.00, 468.72, 2180.00, 482.83, 2200.00, 485.26, 2220.00, 485.00, 2240.00, 493.50, 2260.00, 474.60, 2280.00, 470.55, 2300.00, 472.42, 2320.00, 468.72, 2340.00, 452.48, 2360.00, 425.73, 2380.00, 398.58, 2400.00, 383.50, 2420.00, 388.18, 2440.00, 411.02, 2460.00, 442.07, 2480.00, 468.72, 2500.00, 482.83, 2520.00, 485.26, 2540.00, 485.00, 2560.00, 493.50, 2560.00, 720.00, 0.00, 720.00)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Vineyard" type="Node2D" parent="Scenery"]
+visible = false
+
+[node name="RowBack" type="Line2D" parent="Scenery/Vineyard"]
+points = PackedVector2Array(0.00, 628.00, 1280.00, 628.00)
+width = 24
+default_color = Color(0.4196, 0.1647, 0.3608, 1.0)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RowFront" type="Line2D" parent="Scenery/Vineyard"]
+points = PackedVector2Array(0.00, 642.00, 1280.00, 642.00)
+width = 26
+default_color = Color(0.3529, 0.1216, 0.3098, 1.0)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Towers" type="Node2D" parent="Scenery"]
+visible = false
+
+[node name="TowerLeft" type="Node2D" parent="Scenery/Towers"]
+position = Vector2(170, 650)
+
+[node name="Body" type="Polygon2D" parent="Scenery/Towers/TowerLeft"]
+color = Color(0.2314, 0.0784, 0.2588, 1.0)
+polygon = PackedVector2Array(-34.00, 0.00, -24.00, -200.00, 24.00, -200.00, 34.00, 0.00)
+
+[node name="Roof" type="Polygon2D" parent="Scenery/Towers/TowerLeft"]
+color = Color(0.2314, 0.0784, 0.2588, 1.0)
+polygon = PackedVector2Array(-30.00, -200.00, 0.00, -252.00, 30.00, -200.00)
+
+[node name="Window1" type="Polygon2D" parent="Scenery/Towers/TowerLeft"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -60.00, 4.00, -60.00, 4.00, -44.00, -4.00, -44.00)
+
+[node name="Window2" type="Polygon2D" parent="Scenery/Towers/TowerLeft"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -110.00, 4.00, -110.00, 4.00, -94.00, -4.00, -94.00)
+
+[node name="Window3" type="Polygon2D" parent="Scenery/Towers/TowerLeft"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -160.00, 4.00, -160.00, 4.00, -144.00, -4.00, -144.00)
+
+[node name="TowerRight" type="Node2D" parent="Scenery/Towers"]
+position = Vector2(1060, 650)
+
+[node name="Body" type="Polygon2D" parent="Scenery/Towers/TowerRight"]
+color = Color(0.2314, 0.0784, 0.2588, 1.0)
+polygon = PackedVector2Array(-34.00, 0.00, -24.00, -200.00, 24.00, -200.00, 34.00, 0.00)
+
+[node name="Roof" type="Polygon2D" parent="Scenery/Towers/TowerRight"]
+color = Color(0.2314, 0.0784, 0.2588, 1.0)
+polygon = PackedVector2Array(-30.00, -200.00, 0.00, -252.00, 30.00, -200.00)
+
+[node name="Window1" type="Polygon2D" parent="Scenery/Towers/TowerRight"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -60.00, 4.00, -60.00, 4.00, -44.00, -4.00, -44.00)
+
+[node name="Window2" type="Polygon2D" parent="Scenery/Towers/TowerRight"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -110.00, 4.00, -110.00, 4.00, -94.00, -4.00, -94.00)
+
+[node name="Window3" type="Polygon2D" parent="Scenery/Towers/TowerRight"]
+color = Color(1.0000, 0.7020, 0.8118, 1.0)
+polygon = PackedVector2Array(-4.00, -160.00, 4.00, -160.00, 4.00, -144.00, -4.00, -144.00)
+
+[node name="Sea" type="Node2D" parent="Scenery"]
+visible = false
+
+[node name="Water" type="Polygon2D" parent="Scenery/Sea"]
+color = Color(0.6510, 0.1804, 0.4314, 1.0)
+polygon = PackedVector2Array(0.00, 580.00, 16.00, 581.85, 32.00, 583.28, 48.00, 583.97, 64.00, 583.76, 80.00, 582.70, 96.00, 581.03, 112.00, 579.13, 128.00, 577.43, 144.00, 576.30, 160.00, 576.02, 176.00, 576.63, 192.00, 578.00, 208.00, 579.83, 224.00, 581.69, 240.00, 583.17, 256.00, 583.94, 272.00, 583.81, 288.00, 582.83, 304.00, 581.20, 320.00, 579.30, 336.00, 577.56, 352.00, 576.37, 368.00, 576.00, 384.00, 576.54, 400.00, 577.85, 416.00, 579.65, 432.00, 581.53, 448.00, 583.07, 464.00, 583.91, 480.00, 583.86, 496.00, 582.95, 512.00, 581.36, 528.00, 579.47, 544.00, 577.70, 560.00, 576.45, 576.00, 576.00, 592.00, 576.45, 608.00, 577.71, 624.00, 579.48, 640.00, 581.37, 656.00, 582.95, 672.00, 583.87, 688.00, 583.90, 704.00, 583.06, 720.00, 581.53, 736.00, 579.65, 752.00, 577.85, 768.00, 576.53, 784.00, 576.00, 800.00, 576.38, 816.00, 577.57, 832.00, 579.31, 848.00, 581.21, 864.00, 582.83, 880.00, 583.82, 896.00, 583.94, 912.00, 583.17, 928.00, 581.68, 944.00, 579.82, 960.00, 577.99, 976.00, 576.62, 992.00, 576.01, 1008.00, 576.31, 1024.00, 577.44, 1040.00, 579.14, 1056.00, 581.04, 1072.00, 582.71, 1088.00, 583.76, 1104.00, 583.96, 1120.00, 583.27, 1136.00, 581.84, 1152.00, 579.99, 1168.00, 578.14, 1184.00, 576.72, 1200.00, 576.03, 1216.00, 576.24, 1232.00, 577.31, 1248.00, 578.98, 1264.00, 580.88, 1280.00, 582.58, 1296.00, 583.70, 1296.00, 720.00, 0.00, 720.00)
+
+[node name="Foam" type="Line2D" parent="Scenery/Sea"]
+points = PackedVector2Array(0.00, 580.00, 16.00, 581.85, 32.00, 583.28, 48.00, 583.97, 64.00, 583.76, 80.00, 582.70, 96.00, 581.03, 112.00, 579.13, 128.00, 577.43, 144.00, 576.30, 160.00, 576.02, 176.00, 576.63, 192.00, 578.00, 208.00, 579.83, 224.00, 581.69, 240.00, 583.17, 256.00, 583.94, 272.00, 583.81, 288.00, 582.83, 304.00, 581.20, 320.00, 579.30, 336.00, 577.56, 352.00, 576.37, 368.00, 576.00, 384.00, 576.54, 400.00, 577.85, 416.00, 579.65, 432.00, 581.53, 448.00, 583.07, 464.00, 583.91, 480.00, 583.86, 496.00, 582.95, 512.00, 581.36, 528.00, 579.47, 544.00, 577.70, 560.00, 576.45, 576.00, 576.00, 592.00, 576.45, 608.00, 577.71, 624.00, 579.48, 640.00, 581.37, 656.00, 582.95, 672.00, 583.87, 688.00, 583.90, 704.00, 583.06, 720.00, 581.53, 736.00, 579.65, 752.00, 577.85, 768.00, 576.53, 784.00, 576.00, 800.00, 576.38, 816.00, 577.57, 832.00, 579.31, 848.00, 581.21, 864.00, 582.83, 880.00, 583.82, 896.00, 583.94, 912.00, 583.17, 928.00, 581.68, 944.00, 579.82, 960.00, 577.99, 976.00, 576.62, 992.00, 576.01, 1008.00, 576.31, 1024.00, 577.44, 1040.00, 579.14, 1056.00, 581.04, 1072.00, 582.71, 1088.00, 583.76, 1104.00, 583.96, 1120.00, 583.27, 1136.00, 581.84, 1152.00, 579.99, 1168.00, 578.14, 1184.00, 576.72, 1200.00, 576.03, 1216.00, 576.24, 1232.00, 577.31, 1248.00, 578.98, 1264.00, 580.88, 1280.00, 582.58, 1296.00, 583.70)
+width = 2
+default_color = Color(1.0000, 0.8000, 0.8510, 0.6)
+
+[node name="KakhetiArt" type="Node2D" parent="."]
+script = ExtResource("13_x")
+
+[node name="Ground" type="Polygon2D" parent="."]
+color = Color(0.1843, 0.2902, 0.1647, 1)
+polygon = PackedVector2Array(0.00, 650.00, 1280.00, 650.00, 1280.00, 720.00, 0.00, 720.00)
+
+[node name="Warnings" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("10_x")]
+visible = false
+position = Vector2(640, 626)
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BossTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="WaveTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="LevelTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DoubleTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ShieldTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HitTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+
+[node name="Hud" parent="." instance=ExtResource("11_x")]
+
+[editable path="Player"]
+
+[editable path="Hud"]

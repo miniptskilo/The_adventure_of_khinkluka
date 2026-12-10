@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/LaneWarning.cs" id="1_x"]
+
+[node name="LaneWarning" type="Node2D"]
+script = ExtResource("1_x")
+
+[node name="Lane" type="Polygon2D" parent="."]
+color = Color(1.0000, 0.2000, 0.4510, 0.2)
+polygon = PackedVector2Array(-106.67, 0.00, 106.67, 0.00, 106.67, 650.00, -106.67, 650.00)
+
+[node name="Mark" type="Label" parent="."]
+offset_left = -106.0
+offset_top = 100.0
+offset_right = 106.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(1.0000, 0.8510, 0.9020, 0.9)
+theme_override_font_sizes/font_size = 96
+text = "!"
+horizontal_alignment = 1
